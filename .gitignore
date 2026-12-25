@@ -424,3 +424,12 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Animal.Vision generated training cache and trained models
+Cache/
+**/MLModels/*.zip
+
+# OS generated metadata files
+Thumbs.db
+Desktop.ini
+.DS_Store

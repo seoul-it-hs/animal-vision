@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34330.188
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Animal.Vision.ML", "Animal.Vision.ML\Animal.Vision.ML.csproj", "{1FFD5CC8-3BB3-4F60-8F24-363E2F28F3AC}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Animal.Vision.Trainer", "Animal.Vision.Trainer\Animal.Vision.Trainer.csproj", "{6697BE08-46AE-4911-BFF3-FB549E991DD0}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Animal.Vision.Web", "Animal.Vision.Web\Animal.Vision.Web.csproj", "{F2ADF245-0F41-4863-9B8F-3FC0EF7FA801}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1FFD5CC8-3BB3-4F60-8F24-363E2F28F3AC}.Debug|x64.ActiveCfg = Debug|x64
+		{1FFD5CC8-3BB3-4F60-8F24-363E2F28F3AC}.Debug|x64.Build.0 = Debug|x64
+		{1FFD5CC8-3BB3-4F60-8F24-363E2F28F3AC}.Release|x64.ActiveCfg = Release|x64
+		{1FFD5CC8-3BB3-4F60-8F24-363E2F28F3AC}.Release|x64.Build.0 = Release|x64
+		{6697BE08-46AE-4911-BFF3-FB549E991DD0}.Debug|x64.ActiveCfg = Debug|x64
+		{6697BE08-46AE-4911-BFF3-FB549E991DD0}.Debug|x64.Build.0 = Debug|x64
+		{6697BE08-46AE-4911-BFF3-FB549E991DD0}.Release|x64.ActiveCfg = Release|x64
+		{6697BE08-46AE-4911-BFF3-FB549E991DD0}.Release|x64.Build.0 = Release|x64
+		{F2ADF245-0F41-4863-9B8F-3FC0EF7FA801}.Debug|x64.ActiveCfg = Debug|x64
+		{F2ADF245-0F41-4863-9B8F-3FC0EF7FA801}.Debug|x64.Build.0 = Debug|x64
+		{F2ADF245-0F41-4863-9B8F-3FC0EF7FA801}.Release|x64.ActiveCfg = Release|x64
+		{F2ADF245-0F41-4863-9B8F-3FC0EF7FA801}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+EndGlobal

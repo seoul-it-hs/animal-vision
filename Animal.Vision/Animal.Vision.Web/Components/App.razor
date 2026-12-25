@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <base href="/" />
+    <title>Animal.Vision · 동물 사진 판별</title>
+    <link rel="stylesheet" href="app.css" />
+    <link rel="icon" href="paw.svg" />
+</head>
+<body>
+    <Animal.Vision.Web.Components.Pages.Home @rendermode="InteractiveServer" />
+    @* 서버와 화면을 연결하는 Blazor 기본 런타임만 불러온다. *@
+    <script src="_framework/blazor.web.js"></script>
+</body>
+</html>

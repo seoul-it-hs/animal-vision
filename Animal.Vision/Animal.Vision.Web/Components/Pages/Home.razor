@@ -1,0 +1,81 @@
+@page "/"
+@inject IVisionPredictionService Vision
+
+<header class="row">
+    <h1><img src="paw.svg" width="28" alt="" /> 동물 사진 판별</h1>
+    <span>@(Vision.HasPredictionEngine ? "모델 준비 완료" : "모델 없음")</span>
+</header>
+<p>사진 한 장을 선택하면 동물별 신뢰도를 보여 줍니다.</p>
+@if (!Vision.HasPredictionEngine)
+{
+    <p class="alert" role="alert">Animal.Vision.Trainer에서 먼저 학습한 뒤 웹 앱을 다시 시작해 주세요.</p>
+}
+
+<main>
+    @* 왼쪽에서 사진을 선택하면 같은 자리에 미리보기를 보여 준다. *@
+    <section class="picker">
+        <div class="row">
+            <h2>사진 선택</h2>
+            @if (_preview != "")
+            {
+                <label class="replace" for="photo">@ButtonText</label>
+            }
+        </div>
+        <div class="drop">
+            @if (_preview == "")
+            {
+                <img src="pets.svg" width="120" alt="" />
+                <p>사진을 여기로 끌어다 놓으세요. (JPG, JPEG, PNG · 최대 @(ImageValidator.MaxFileSizeMB)MB)</p>
+                <strong class="choose"><img src="upload.svg" width="16" alt="" /> @ButtonText</strong>
+            }
+            else
+            {
+                <img class="preview" src="@_preview" alt="선택한 사진 미리보기" />
+            }
+            @* 투명한 파일 입력 하나로 클릭과 드래그 앤 드롭을 모두 받는다. *@
+            <InputFile id="photo" OnChange="UploadAsync" accept="@ImageValidator.AllowedExtensions"
+                       disabled="@IsInputDisabled" aria-label="@ButtonText" />
+        </div>
+        @if (_error != "")
+        {
+            <p class="alert" role="alert">@_error</p>
+        }
+    </section>
+
+    @* 오른쪽에서 동물별 점수를 비교하고 경고 기준을 조절한다. *@
+    <section class="result">
+        <h2>판별 결과</h2>
+        <div class="scores" aria-live="polite">
+            @if (_result == null)
+            {
+                <p>@(_isAnalyzing ? "사진을 분석하고 있어요…" : "사진을 선택하면 동물별 신뢰도가 표시됩니다.")</p>
+            }
+            else
+            {
+                <div class="verdict">
+                    <strong>@(IsBelowThreshold ? s_unknownName : KoreanName(_result.Best))</strong>
+                    <b>@PercentText(_result.Best.Percentage)</b>
+                    @if (IsBelowThreshold)
+                    {
+                        <span class="warning">기준 미만</span>
+                    }
+                </div>
+                @* 동물별 백분율을 숫자와 막대에 똑같이 표시한다. *@
+                @foreach (AnimalScore animal in _result.Scores)
+                {
+                    <div class="row">
+                        <span>@KoreanName(animal)</span>
+                        <strong>@PercentText(animal.Percentage)</strong>
+                    </div>
+                    <progress class="@BarClass(animal)"
+                              value="@animal.Percentage" max="100" aria-hidden="true"></progress>
+                }
+                <small>추론 시간 @_result.InferenceMilliseconds.ToString("F1") ms</small>
+            }
+        </div>
+        <label class="row" for="threshold">신뢰도 기준 <strong>@_thresholdPercent%</strong></label>
+        <input id="threshold" type="range" min="50" max="99" aria-describedby="hint"
+               @bind="_thresholdPercent" @bind:event="oninput" />
+        <small id="hint">신뢰도가 기준보다 낮으면 ‘@s_unknownName’으로 표시합니다.</small>
+    </section>
+</main>
